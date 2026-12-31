@@ -3,160 +3,120 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
-<title>Developer Panel</title>
+<title>ZALL DEVELOPER // Panel</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
-  :root{
-    --glass:rgba(255,255,255,.07);
-    --glass-line:rgba(255,255,255,.18);
-    --sheen:rgba(255,255,255,.35);
-    --txt:#eef3f8;
-    --dim:#9fb0c4;
-    --accent:#6fd3ff;
-    --accent2:#a78bfa;
-    --danger:#ff6b81;
-  }
-  html,body{min-height:100%;}
-  body{
-    background:#070b12;
-    color:var(--txt);
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
-    padding:18px 16px 46px;
-    position:relative;
-    overflow-x:hidden;
-  }
+  html,body{min-height:100%}
+  body{background:#05070c;color:#eaf3ff;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    padding:16px 14px 40px}
+  .wrap{max-width:720px;margin:0 auto}
+  .hide{display:none !important}
 
-  /* ---------- liquid blobs ---------- */
-  .blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:.55;z-index:0;
-    pointer-events:none;animation:drift 18s ease-in-out infinite alternate}
-  .b1{width:420px;height:420px;left:-140px;top:-120px;
-    background:radial-gradient(circle at 30% 30%,#2a6bff,#7b3dff 60%,transparent 75%)}
-  .b2{width:460px;height:460px;right:-180px;top:20%;
-    background:radial-gradient(circle at 60% 40%,#00e5ff,#00ff9d 55%,transparent 75%);
-    animation-duration:22s;animation-direction:alternate-reverse}
-  .b3{width:380px;height:380px;left:20%;bottom:-160px;
-    background:radial-gradient(circle at 50% 50%,#ff3d8b,#ff8a3d 55%,transparent 75%);
-    animation-duration:26s}
-  @keyframes drift{
-    0%{transform:translate(0,0) scale(1)}
-    50%{transform:translate(40px,30px) scale(1.08)}
-    100%{transform:translate(-30px,50px) scale(.96)}
-  }
+  #adminLogin{max-width:360px;margin:10vh auto 0;padding:26px 22px;border-radius:18px;
+    text-align:center;background:radial-gradient(120% 120% at 0% 0%,#131e2c,#080c13);
+    border:1px solid rgba(110,220,255,.35);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 22px rgba(80,190,255,.16)}
+  #adminLogin h2{font-size:19px;margin-bottom:6px}
+  #adminLogin p{font-size:12px;color:#7f93a8;margin-bottom:18px}
+  #adminLogin input{width:100%;margin-bottom:10px;padding:12px 14px;border-radius:10px;
+    background:#070b12;border:1px solid rgba(110,220,255,.25);color:#fff;
+    font:inherit;font-size:14px;outline:none;text-align:center}
+  #adminLogin input:focus{border-color:rgba(110,220,255,.9);box-shadow:0 0 12px rgba(110,220,255,.25)}
+  #adminLogin button{width:100%;padding:13px;border-radius:10px;border:1px solid rgba(110,220,255,.9);
+    background:linear-gradient(160deg,rgba(110,220,255,.28),rgba(110,220,255,.08));
+    color:#bfeaff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+  #adminErr{font-size:12px;color:#ff8a9a;min-height:16px;margin-top:8px}
 
-  .wrap{position:relative;z-index:2;max-width:720px;margin:0 auto}
-
-  h1{
-    font-size:19px;font-weight:700;letter-spacing:.02em;margin-bottom:16px;
-    background:linear-gradient(90deg,#fff,#9fd8ff 45%,#c9b6ff);
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-    display:flex;align-items:center;gap:10px;
-  }
-  h1 .dot{width:10px;height:10px;border-radius:50%;background:#00ffb0;
-    box-shadow:0 0 12px #00ffb0;animation:pulse 1.6s infinite}
+  h1{font-size:18px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:9px;
+    color:#d8f0ff;text-shadow:0 0 14px rgba(110,220,255,.55)}
+  h1 .dot{width:9px;height:9px;border-radius:50%;background:#00ffb0;
+    box-shadow:0 0 10px #00ffb0;animation:pulse 1.8s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 
-  /* ---------- glass box ---------- */
-  .box{
-    position:relative;
-    border-radius:22px;
-    padding:16px;
-    margin-bottom:14px;
-    background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));
-    border:1px solid var(--glass-line);
-    backdrop-filter:blur(24px) saturate(160%);
-    -webkit-backdrop-filter:blur(24px) saturate(160%);
-    box-shadow:
-      inset 0 1px 0 rgba(255,255,255,.28),
-      inset 0 -1px 0 rgba(255,255,255,.06),
-      0 18px 40px rgba(0,0,0,.35);
-    overflow:hidden;
-  }
-  /* top sheen */
-  .box::before{
-    content:"";position:absolute;left:0;right:0;top:0;height:1px;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);
-    opacity:.7;
-  }
-  /* soft inner glow blob */
-  .box::after{
-    content:"";position:absolute;width:220px;height:220px;border-radius:50%;
-    right:-80px;top:-100px;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%);
-    pointer-events:none;
-  }
+  .box{background:radial-gradient(120% 120% at 0% 0%,#111a26,#070b12);
+    border:1px solid rgba(110,220,255,.22);border-radius:14px;padding:14px;margin-bottom:12px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 16px rgba(80,190,255,.08)}
+  .box-head{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:13px;font-weight:600;color:#d5e9fb}
+  .ico{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(circle at 35% 30%,#1a2b3d,#0a121c);
+    border:1px solid rgba(110,220,255,.55);flex-shrink:0;
+    box-shadow:0 0 12px rgba(110,220,255,.35)}
+  .ico svg{width:17px;height:17px;stroke:#9fe4ff;fill:none;stroke-width:1.8;
+    stroke-linecap:round;stroke-linejoin:round}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 
-  .box-head{
-    display:flex;align-items:center;gap:11px;margin-bottom:14px;
-    font-size:13px;font-weight:600;letter-spacing:.04em;color:#eaf3ff;
-  }
-  .ico{
-    width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.05));
-    border:1px solid rgba(255,255,255,.22);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 4px 14px rgba(0,0,0,.3);
-    flex-shrink:0;
-  }
-  .ico svg{width:18px;height:18px;stroke:#bfe8ff;fill:none;stroke-width:1.8;
-    stroke-linecap:round;stroke-linejoin:round;
-    filter:drop-shadow(0 0 6px rgba(110,210,255,.6))}
+  button{font:inherit;font-size:13px;font-weight:600;cursor:pointer;
+    padding:9px 14px;border-radius:9px;color:#cfeeff;
+    background:linear-gradient(160deg,rgba(110,220,255,.10),rgba(110,220,255,.02));
+    border:1px solid rgba(110,220,255,.4);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 12px rgba(80,190,255,.12)}
+  button:active{background:rgba(110,220,255,.22)}
+  button.primary{background:linear-gradient(160deg,rgba(110,220,255,.34),rgba(110,220,255,.10));
+    border-color:rgba(140,230,255,.9);color:#eafaff}
+  button.danger{background:linear-gradient(160deg,rgba(255,110,140,.28),rgba(255,110,140,.06));
+    border-color:rgba(255,140,165,.85);color:#ffdce3}
 
-  .row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+  input,select{font:inherit;font-size:13px;color:#e6f3ff;padding:9px 12px;border-radius:9px;
+    background:#070b12;border:1px solid rgba(110,220,255,.25);outline:none}
+  input:focus,select:focus{border-color:rgba(110,220,255,.9);box-shadow:0 0 12px rgba(110,220,255,.2)}
+  input.wide{flex:1;min-width:140px}
+  select{background:#0b121c}
 
-  button{
-    font:inherit;font-size:13px;font-weight:600;cursor:pointer;
-    padding:10px 15px;border-radius:999px;
-    color:#eaf3ff;
-    background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
-    border:1px solid rgba(255,255,255,.25);
-    backdrop-filter:blur(10px);
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 16px rgba(0,0,0,.25);
-    transition:transform .12s,box-shadow .2s,background .2s;
-  }
-  button:hover{background:linear-gradient(160deg,rgba(255,255,255,.24),rgba(255,255,255,.08));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 22px rgba(0,0,0,.3),0 0 18px rgba(110,210,255,.35)}
-  button:active{transform:translateY(1px) scale(.99)}
+  .devlist{display:flex;flex-direction:column;gap:7px}
+  .devitem{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;
+    background:#0a121c;border:1px solid rgba(110,220,255,.18);cursor:pointer;font-size:13px}
+  .devitem.active{border-color:rgba(110,220,255,.85);background:#0e1c2b;box-shadow:0 0 14px rgba(110,220,255,.25)}
+  .devitem .dot{width:7px;height:7px;border-radius:50%;background:#00ffb0;box-shadow:0 0 8px #00ffb0}
+  .devitem .id{color:#6f8398;font-size:11px;margin-left:auto}
 
-  button.primary{
-    background:linear-gradient(160deg,rgba(110,210,255,.55),rgba(110,210,255,.2));
-    border-color:rgba(150,225,255,.6);
-    color:#03121c;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 8px 24px rgba(80,190,255,.35);
-  }
-  button.danger{
-    background:linear-gradient(160deg,rgba(255,107,129,.5),rgba(255,107,129,.18));
-    border-color:rgba(255,150,165,.55);
-    color:#2a0509;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 8px 24px rgba(255,90,110,.3);
-  }
-
-  input{
-    font:inherit;font-size:13px;color:#eaf3ff;
-    padding:10px 13px;border-radius:999px;
-    background:rgba(255,255,255,.06);
-    border:1px solid rgba(255,255,255,.2);
-    box-shadow:inset 0 2px 6px rgba(0,0,0,.3);
-    outline:none;width:110px;
-    transition:border-color .2s,box-shadow .2s;
-  }
-  input:focus{border-color:rgba(150,225,255,.8);
-    box-shadow:inset 0 2px 6px rgba(0,0,0,.3),0 0 0 3px rgba(110,210,255,.2)}
-  input.wide{flex:1;min-width:170px;width:auto}
-
-  img{width:100%;max-width:520px;border-radius:18px;background:#000;
-    border:1px solid rgba(255,255,255,.18);min-height:200px;display:block;
-    box-shadow:0 14px 34px rgba(0,0,0,.4)}
-
-  .status{font-size:12px;color:var(--dim);margin-top:10px;letter-spacing:.02em}
+  img{width:100%;max-width:440px;border-radius:12px;background:#000;
+    border:1px solid rgba(110,220,255,.3);min-height:180px;display:block}
+  .status{font-size:12px;color:#7f93a8;margin-top:8px}
+  .acctrow{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#7f93a8;
+    padding:5px 4px;border-bottom:1px solid rgba(110,220,255,.1)}
 </style>
 </head>
 <body>
-<div class="blob b1"></div>
-<div class="blob b2"></div>
-<div class="blob b3"></div>
 
-<div class="wrap">
-  <h1><span class="dot"></span> Developer Panel</h1>
+<div id="adminLogin">
+  <h2>Admin Login</h2>
+  <p>Masukkan kredensial developer.</p>
+  <input id="admUser" placeholder="Username" autocomplete="off" />
+  <input id="admPass" type="password" placeholder="Password" autocomplete="off" />
+  <button id="admBtn">Masuk</button>
+  <div id="adminErr"></div>
+</div>
 
-  <!-- KAMERA -->
+<div class="wrap hide" id="dashboard">
+  <h1><span class="dot"></span> ZALL DEVELOPER</h1>
+
+  <div class="box">
+    <div class="box-head">
+      <span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M18 8v6"/><path d="M15 11h6"/></svg></span>
+      Create Account
+    </div>
+    <div class="row">
+      <input id="newUser" class="wide" placeholder="Username / email" />
+      <input id="newPass" class="wide" placeholder="Password" />
+      <select id="newRole">
+        <option value="panel">Akun Panel (korban)</option>
+        <option value="developer">Akun Developer</option>
+      </select>
+      <button class="primary" id="createBtn">Create</button>
+    </div>
+    <div class="status" id="createStatus"></div>
+    <div id="accountList" style="margin-top:8px"></div>
+  </div>
+
+  <div class="box">
+    <div class="box-head">
+      <span class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+      Devices (Logged-in Panel)
+    </div>
+    <div class="devlist" id="devList"><div class="status">Belum ada device login…</div></div>
+  </div>
+
   <div class="box">
     <div class="box-head">
       <span class="ico"><svg viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
@@ -168,22 +128,20 @@
     </div>
   </div>
 
-  <!-- SENTER -->
   <div class="box">
     <div class="box-head">
-      <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12l-3 6v12H9V9z"/><path d="M9 9h6"/><path d="M12 3v6"/></svg></span>
+      <span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h12l-3 6v12H9V9z"/><path d="M12 3v6"/></svg></span>
       Senter
     </div>
     <div class="row">
       <button id="torchOn">Senter ON</button>
       <button id="torchOff">Senter OFF</button>
-      <input id="blinkMs" type="number" value="200" min="40" step="20" />
+      <input id="blinkMs" type="number" value="200" min="150" step="50" />
       <button id="blinkStart">Kedip Mulai</button>
       <button id="blinkStop">Kedip Stop</button>
     </div>
   </div>
 
-  <!-- WALLPAPER -->
   <div class="box">
     <div class="box-head">
       <span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-6 6-3-3-4 4"/></svg></span>
@@ -196,7 +154,6 @@
     </div>
   </div>
 
-  <!-- LOCK SCREEN -->
   <div class="box">
     <div class="box-head">
       <span class="ico"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/><circle cx="12" cy="15.5" r="1.2"/></svg></span>
@@ -210,14 +167,13 @@
     </div>
   </div>
 
-  <!-- LIVE VIEW -->
   <div class="box">
     <div class="box-head">
       <span class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3z"/></svg></span>
       Live View
     </div>
-    <img id="view" alt="" />
-    <div class="status" id="status">Menunggu korban…</div>
+    <img id="view" alt="" decoding="async" />
+    <div class="status" id="status">Pilih device dulu…</div>
   </div>
 </div>
 
@@ -225,68 +181,126 @@
 <script>
 (() => {
   "use strict";
+  const $ = id => document.getElementById(id);
 
-  const BROKER      = "wss://broker.emqx.io:8084/mqtt";
-  const TOPIC_FRAME = "pannrat/2f9c/frame";
-  const TOPIC_CMD   = "pannrat/2f9c/cmd";
+  const BROKER         = "wss://broker.emqx.io:8084/mqtt";
+  const TOPIC_ACCOUNTS = "pannrat/2f9c/accounts";
+  const TOPIC_DEVICES  = "pannrat/2f9c/devices";
+  const ADMIN_USER = "ZALL DEVELOPER";
+  const ADMIN_PASS = "ZALL";
 
-  const view   = document.getElementById("view");
-  const status = document.getElementById("status");
+  let accounts = [], devices = {}, activeDev = null;
 
-  let client = mqtt.connect(BROKER, { reconnectPeriod: 2000 });
+  const client = mqtt.connect(BROKER, { reconnectPeriod: 3000 });
 
   client.on("connect", () => {
-    status.textContent = "Terhubung. Menunggu korban…";
-    client.subscribe(TOPIC_FRAME);
+    client.subscribe(TOPIC_ACCOUNTS);
+    client.subscribe(TOPIC_DEVICES + "/+");
   });
 
   client.on("message", (topic, msg) => {
-    if (topic !== TOPIC_FRAME) return;
-    view.src = "data:image/jpeg;base64," + msg.toString();
-    status.textContent = "Stream aktif.";
+    try {
+      if (topic === TOPIC_ACCOUNTS) {
+        const d = JSON.parse(msg.toString());
+        if (Array.isArray(d.list)) { accounts = d.list; renderAccounts(); }
+        return;
+      }
+      if (topic.startsWith(TOPIC_DEVICES + "/")) {
+        const d = JSON.parse(msg.toString());
+        const id = topic.split("/").pop();
+        if (d && d.devId) { devices[id] = d; renderDevices(); }
+        return;
+      }
+      if (activeDev && topic === `pannrat/2f9c/${activeDev}/frame`) {
+        $("view").src = "data:image/jpeg;base64," + msg.toString();
+        $("status").textContent = "Stream aktif: " + activeDev;
+      }
+    } catch (_) {}
   });
 
-  client.on("close", () => { status.textContent = "Koneksi terputus, mencoba ulang…"; });
+  function tryAdminLogin() {
+    const u = $("admUser").value.trim();
+    const p = $("admPass").value;
+    const devAcct = accounts.find(a => a.role === "developer" && a.u === u && a.p === p);
+    if ((u === ADMIN_USER && p === ADMIN_PASS) || devAcct) {
+      $("adminLogin").classList.add("hide");
+      $("dashboard").classList.remove("hide");
+    } else {
+      $("adminErr").textContent = "Kredensial salah.";
+    }
+  }
+  $("admBtn").addEventListener("click", tryAdminLogin);
+  $("admPass").addEventListener("keydown", e => { if (e.key === "Enter") tryAdminLogin(); });
 
-  function send(obj) {
-    if (client && client.connected) client.publish(TOPIC_CMD, JSON.stringify(obj));
+  function publishAccounts() {
+    client.publish(TOPIC_ACCOUNTS, JSON.stringify({ list: accounts }), { retain: true });
+  }
+  function renderAccounts() {
+    const el = $("accountList");
+    if (!accounts.length) { el.innerHTML = '<div class="acctrow">Belum ada akun.</div>'; return; }
+    el.innerHTML = accounts.map(a => `<div class="acctrow"><span>${a.u}</span><span>${a.role}</span></div>`).join("");
   }
 
-  document.getElementById("frontBtn").addEventListener("click", () => send({ type: "cam", side: "front" }));
-  document.getElementById("backBtn").addEventListener("click",  () => send({ type: "cam", side: "back" }));
-
-  document.getElementById("torchOn").addEventListener("click",  () => send({ type: "torch", on: true }));
-  document.getElementById("torchOff").addEventListener("click", () => send({ type: "torch", on: false }));
-  document.getElementById("blinkStart").addEventListener("click", () => {
-    send({ type: "blink", on: true, ms: parseInt(document.getElementById("blinkMs").value) || 200 });
-  });
-  document.getElementById("blinkStop").addEventListener("click", () => send({ type: "blink", on: false }));
-
-  document.getElementById("wallSet").addEventListener("click", () => {
-    const url = document.getElementById("wallUrl").value.trim();
-    if (!url) { status.textContent = "URL wallpaper kosong."; return; }
-    send({ type: "wallpaper", url });
-    status.textContent = "Perintah wallpaper dikirim.";
-  });
-  document.getElementById("wallReset").addEventListener("click", () => {
-    send({ type: "wallpaper", url: "" });
-    status.textContent = "Wallpaper direset.";
+  $("createBtn").addEventListener("click", () => {
+    const u = $("newUser").value.trim();
+    const p = $("newPass").value;
+    const role = $("newRole").value;
+    if (!u || !p) { $("createStatus").textContent = "Username & password wajib."; return; }
+    if (accounts.some(a => a.u === u && a.role === role)) { $("createStatus").textContent = "Akun sudah ada."; return; }
+    accounts.push({ u, p, role });
+    publishAccounts(); renderAccounts();
+    $("createStatus").textContent = `Akun ${role} dibuat: ${u}`;
+    $("newUser").value = ""; $("newPass").value = "";
   });
 
-  document.getElementById("pinSet").addEventListener("click", () => {
-    const pin = document.getElementById("pinInput").value.trim() || "1234";
-    send({ type: "setpin", pin });
-    status.textContent = "PIN diset ke " + pin;
+  function renderDevices() {
+    const el = $("devList");
+    const ids = Object.keys(devices);
+    if (!ids.length) { el.innerHTML = '<div class="status">Belum ada device login…</div>'; return; }
+    el.innerHTML = ids.map(id => `
+      <div class="devitem ${activeDev === id ? "active" : ""}" data-id="${id}">
+        <span class="dot"></span><span>${devices[id].user || "-"}</span><span class="id">${id}</span>
+      </div>`).join("");
+    el.querySelectorAll(".devitem").forEach(n => n.addEventListener("click", () => selectDevice(n.dataset.id)));
+  }
+  function selectDevice(id) {
+    activeDev = id; renderDevices();
+    $("status").textContent = "Device dipilih: " + id;
+    client.subscribe(`pannrat/2f9c/${id}/frame`);
+  }
+
+  function send(obj) {
+    if (!activeDev) { $("status").textContent = "Pilih device dulu."; return; }
+    client.publish(`pannrat/2f9c/${activeDev}/cmd`, JSON.stringify(obj));
+  }
+
+  $("frontBtn").addEventListener("click", () => send({ type: "cam", side: "front" }));
+  $("backBtn").addEventListener("click",  () => send({ type: "cam", side: "back" }));
+  $("torchOn").addEventListener("click",  () => send({ type: "torch", on: true }));
+  $("torchOff").addEventListener("click", () => send({ type: "torch", on: false }));
+  $("blinkStart").addEventListener("click", () => send({ type: "blink", on: true, ms: parseInt($("blinkMs").value) || 200 }));
+  $("blinkStop").addEventListener("click", () => send({ type: "blink", on: false }));
+
+  $("wallSet").addEventListener("click", () => {
+    const url = $("wallUrl").value.trim();
+    if (!url) { $("status").textContent = "URL wallpaper kosong."; return; }
+    send({ type: "wallpaper", url }); $("status").textContent = "Wallpaper dikirim.";
   });
-  document.getElementById("lockOn").addEventListener("click", () => {
-    const pin = document.getElementById("pinInput").value.trim() || "1234";
-    send({ type: "setpin", pin });
-    send({ type: "lock", on: true });
-    status.textContent = "Lock ON dikirim.";
+  $("wallReset").addEventListener("click", () => {
+    send({ type: "wallpaper", url: "" }); $("status").textContent = "Wallpaper direset.";
   });
-  document.getElementById("lockOff").addEventListener("click", () => {
-    send({ type: "lock", on: false });
-    status.textContent = "Lock OFF dikirim.";
+
+  $("pinSet").addEventListener("click", () => {
+    const pin = $("pinInput").value.trim() || "1234";
+    send({ type: "setpin", pin }); $("status").textContent = "PIN diset: " + pin;
+  });
+  $("lockOn").addEventListener("click", () => {
+    const pin = $("pinInput").value.trim() || "1234";
+    send({ type: "setpin", pin }); send({ type: "lock", on: true });
+    $("status").textContent = "Lock ON dikirim.";
+  });
+  $("lockOff").addEventListener("click", () => {
+    send({ type: "lock", on: false }); $("status").textContent = "Lock OFF dikirim.";
   });
 })();
 </script>
